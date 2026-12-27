@@ -101,13 +101,11 @@ namespace OldRod.Core.Recompiler.Transform
                 }
                 else
                 {
-                    // If this happens, we probably have an error somewhere in an earlier stage of the recompiler.
-                    // Variable loaded by reference should always have a byref type sig as expected type. 
-
-                    throw new RecompilerException(
-                        $"Variable {use.Variable.Name} in the expression `{use.Parent}` in "
-                        + $"{_context.MethodBody.Owner.Name} ({_context.MethodBody.Owner.MetadataToken}) was passed on " +
-                        $"by reference, but does not have a by-reference expected type.");
+                    // [console-fix fork] The VM sometimes passes a local's address (ldloca) to a call/iCall whose
+                    // declared parameter type is not a byref type (e.g. a KoiVM __VMFUNCTION__ helper taking
+                    // System.Object). Previously this aborted the whole recompilation of the method. Be tolerant
+                    // and use the declared type as a normal expected-type hint instead.
+                    expectedTypes.Add(expectedType);
                 }
             }
 

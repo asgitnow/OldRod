@@ -35,12 +35,43 @@ namespace OldRod
     {
         public const string Tag = "TUI";
         
+        // Returns true only when the process is attached to a real console that supports
+        // cursor positioning and buffer metrics (i.e. not redirected / no console handle).
+        internal static bool CanUseConsoleCursor()
+        {
+            try
+            {
+                if (Console.IsOutputRedirected || Console.IsInputRedirected)
+                    return false;
+                int _ = Console.CursorTop;
+                int __ = Console.CursorLeft;
+                int ___ = Console.BufferHeight;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         private static void PrintAbout()
         {
-            if (Console.BufferHeight - Console.CursorTop > 43)
-                WriteAlignedAbout();
-            else
-                WriteFallbackAbout();
+            if (CanUseConsoleCursor())
+            {
+                try
+                {
+                    if (Console.BufferHeight - Console.CursorTop > 43)
+                    {
+                        WriteAlignedAbout();
+                        return;
+                    }
+                }
+                catch
+                {
+                    // fall through to the plain-text banner
+                }
+            }
+            WriteFallbackAbout();
         }
 
         private static void WriteFallbackAbout()
@@ -232,10 +263,17 @@ namespace OldRod
                 fileLogger?.Dispose();
             }
             
-            if (pauseOnExit)
+            if (pauseOnExit && !Console.IsInputRedirected)
             {
-                Console.WriteLine("Press any key to continue...");
-                Console.ReadKey();
+                try
+                {
+                    Console.WriteLine("Press any key to continue...");
+                    Console.ReadKey();
+                }
+                catch
+                {
+                    // no interactive console available; exit silently
+                }
             }
         }
         
