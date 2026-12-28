@@ -72,7 +72,7 @@ These are submodules or nuget packages. Be sure to clone/restore all of them whe
 
 Binaries
 ---------
-Get the latest build from the [AppVeyor build server](https://ci.appveyor.com/project/Washi1337/oldrod/build/artifacts). 
+For this fork, download the prebuilt binary from the [Releases](../../releases) page (`OldRod-v0.10.2-win-x64.zip`). The upstream AppVeyor build server is at [Washi1337/oldrod](https://ci.appveyor.com/project/Washi1337/oldrod/build/artifacts).
 
 Alternatively, you can build the project yourself using MSBuild or an IDE that works with MSBuild (such as Visual Studio and JetBrains Rider).
 
