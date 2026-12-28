@@ -28,7 +28,7 @@ namespace OldRod.Core.Ast.IL.Pattern
             Expression = expression;
         }
         
-        public ILExpressionPattern Expression
+        public new ILExpressionPattern Expression
         {
             get;
         }

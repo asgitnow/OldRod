@@ -41,7 +41,7 @@ namespace OldRod.Pipeline.Stages.OpCodeResolution
         {
             if (context.Constants.ConstantFields.Count == 0)
             {
-                context.Logger.Warning(Tag, "Finding opcode handlers using custom constant mapping is unsupported.");
+                context.Logger.Debug(Tag, "Skipping opcode handler lookup when using a custom constant mapping; this only affects symbol renaming, not devirtualisation.");
                 return;
             }
             
